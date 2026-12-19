@@ -1,0 +1,13 @@
+{
+  "inputs": [
+    "Primary and backup sources"
+  ],
+  "repository": "NEXUSWAVE-NODE-AUDIO-PROCESSOR",
+  "modules": [
+    "Source selector",
+    "Processing chain"
+  ],
+  "outputs": [
+    "Processed audio"
+  ]
+}
