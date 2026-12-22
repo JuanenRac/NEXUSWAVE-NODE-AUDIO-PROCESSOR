@@ -120,6 +120,47 @@ static void test_both_sources_dead_then_the_backup_comes_back() {
     CHECK(!selector.both_silent());
 }
 
+static void test_level_at_the_threshold_is_healthy() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, 0.01F, kLoud, 50) == Source::kPrimary);
+    CHECK(!selector.primary_silent());
+    CHECK(selector.switches() == 0);
+}
+
+static void test_one_long_step_can_fail_over() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(selector.update(kQuiet, kLoud, 300) == Source::kBackup);
+    CHECK(selector.switches() == 1);
+}
+
+static void test_zero_elapsed_time_changes_nothing() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kLoud, 2) == Source::kPrimary);  // 200 ms quiet
+    for (int i = 0; i < 100; ++i) {
+        CHECK(selector.update(kQuiet, kLoud, 0) == Source::kPrimary);
+    }
+    CHECK(selector.switches() == 0);
+    CHECK(selector.update(kQuiet, kLoud, 100) == Source::kBackup);
+}
+
+static void test_both_silent_on_the_backup_stays_there() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    CHECK(run(selector, kQuiet, kQuiet, 20) == Source::kBackup);
+    CHECK(selector.both_silent());
+    CHECK(selector.switches() == 1);
+}
+
+static void test_return_waits_for_the_dwell_time_when_recovery_is_shorter() {
+    SelectorConfig config;
+    config.return_ms = 200;
+    config.min_dwell_ms = 1000;
+    SourceSelector selector{config};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    CHECK(run(selector, kLoud, kLoud, 9) == Source::kBackup);  // 900 ms on the backup of 1000 ms
+    CHECK(run(selector, kLoud, kLoud, 1) == Source::kPrimary);
+    CHECK(selector.switches() == 2);
+}
 int main() {
     test_healthy_primary_stays();
     test_failover_after_the_hold_time();
@@ -131,6 +172,11 @@ int main() {
     test_failing_backup_returns_to_the_primary_even_without_auto_return();
     test_minimum_dwell_stops_a_quick_bounce();
     test_both_sources_dead_then_the_backup_comes_back();
+    test_level_at_the_threshold_is_healthy();
+    test_one_long_step_can_fail_over();
+    test_zero_elapsed_time_changes_nothing();
+    test_both_silent_on_the_backup_stays_there();
+    test_return_waits_for_the_dwell_time_when_recovery_is_shorter();
     std::printf("%d failure(s)\n", failures);
     return failures == 0 ? 0 : 1;
 }
