@@ -48,7 +48,7 @@ public:
             }
         } else if (backup_silent_ && !primary_silent_) {
             switch_to(Source::kPrimary);
-        } else if (config_.auto_return && primary_healthy_ms_ >= config_.return_ms) {
+        } else if (config_.auto_return && primary_level >= config_.threshold && primary_healthy_ms_ >= config_.return_ms) {
             switch_to(Source::kPrimary);
         }
         return active_;

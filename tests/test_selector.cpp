@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <cstdio>
+#include <limits>
 
 #include "../core/source_selector.hpp"
 
@@ -161,6 +162,37 @@ static void test_return_waits_for_the_dwell_time_when_recovery_is_shorter() {
     CHECK(run(selector, kLoud, kLoud, 1) == Source::kPrimary);
     CHECK(selector.switches() == 2);
 }
+static void test_zero_recovery_time_never_returns_to_a_silent_primary() {
+    SelectorConfig config;
+    config.return_ms = 0;
+    SourceSelector selector{config};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    CHECK(run(selector, kQuiet, kLoud, 50) == Source::kBackup);  // the primary stays silent
+    CHECK(selector.switches() == 1);
+    CHECK(run(selector, kLoud, kLoud, 6) == Source::kPrimary);  // healthy again: back at once
+}
+
+static void test_zero_hold_time_is_silent_only_when_quiet() {
+    SelectorConfig config;
+    config.hold_ms = 0;
+    SourceSelector selector{config};
+    CHECK(run(selector, kLoud, kLoud, 50) == Source::kPrimary);
+    CHECK(!selector.primary_silent());
+    CHECK(!selector.backup_silent());
+    CHECK(selector.switches() == 0);
+    CHECK(run(selector, kQuiet, kLoud, 5) == Source::kBackup);
+    CHECK(selector.primary_silent());
+}
+
+static void test_a_level_that_is_not_a_number_counts_as_quiet() {
+    const float nan = std::numeric_limits<float>::quiet_NaN();
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, nan, kLoud, 3) == Source::kBackup);
+    CHECK(selector.primary_silent());
+    CHECK(run(selector, nan, kLoud, 50) == Source::kBackup);
+    CHECK(selector.switches() == 1);
+}
+
 int main() {
     test_healthy_primary_stays();
     test_failover_after_the_hold_time();
@@ -177,6 +209,9 @@ int main() {
     test_zero_elapsed_time_changes_nothing();
     test_both_silent_on_the_backup_stays_there();
     test_return_waits_for_the_dwell_time_when_recovery_is_shorter();
+    test_zero_recovery_time_never_returns_to_a_silent_primary();
+    test_zero_hold_time_is_silent_only_when_quiet();
+    test_a_level_that_is_not_a_number_counts_as_quiet();
     std::printf("%d failure(s)\n", failures);
     return failures == 0 ? 0 : 1;
 }
