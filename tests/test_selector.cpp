@@ -1,0 +1,136 @@
+// NEXUSWAVE-NODE-AUDIO-PROCESSOR - tests of the source selector.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
+
+#include <cstdint>
+#include <cstdio>
+
+#include "../core/source_selector.hpp"
+
+static int failures = 0;
+#define CHECK(condition) \
+    do { \
+        if (!(condition)) { \
+            std::printf("FAIL line %d: %s\n", __LINE__, #condition); \
+            ++failures; \
+        } \
+    } while (false)
+
+using nexuswave::SelectorConfig;
+using nexuswave::Source;
+using nexuswave::SourceSelector;
+
+constexpr std::uint32_t kTick = 100;
+constexpr float kLoud = 0.5F;
+constexpr float kQuiet = 0.0F;
+
+// Runs `ticks` steps of 100 ms with constant levels and returns the active source after the last one.
+static Source run(SourceSelector& selector, float primary, float backup, int ticks) {
+    Source active = selector.active();
+    for (int i = 0; i < ticks; ++i) {
+        active = selector.update(primary, backup, kTick);
+    }
+    return active;
+}
+
+static void test_healthy_primary_stays() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kLoud, kLoud, 50) == Source::kPrimary);
+    CHECK(selector.switches() == 0);
+    CHECK(!selector.both_silent());
+}
+
+static void test_failover_after_the_hold_time() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kLoud, 2) == Source::kPrimary);  // 200 ms quiet, hold is 300 ms
+    CHECK(!selector.primary_silent());
+    CHECK(run(selector, kQuiet, kLoud, 1) == Source::kBackup);
+    CHECK(selector.primary_silent());
+    CHECK(selector.switches() == 1);
+}
+
+static void test_return_needs_the_whole_recovery_time() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    CHECK(run(selector, kLoud, kLoud, 9) == Source::kBackup);  // 900 ms healthy of 1000 ms
+    CHECK(run(selector, kLoud, kLoud, 1) == Source::kPrimary);
+    CHECK(selector.switches() == 2);
+}
+
+static void test_a_dip_restarts_the_recovery_time() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    CHECK(run(selector, kLoud, kLoud, 5) == Source::kBackup);
+    CHECK(run(selector, kQuiet, kLoud, 1) == Source::kBackup);  // one quiet step is not a silence, but resets
+    CHECK(run(selector, kLoud, kLoud, 9) == Source::kBackup);
+    CHECK(run(selector, kLoud, kLoud, 1) == Source::kPrimary);
+}
+
+static void test_both_silent_changes_nothing() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kQuiet, 20) == Source::kPrimary);
+    CHECK(selector.both_silent());
+    CHECK(selector.switches() == 0);
+}
+
+static void test_flapping_primary_never_counts_as_silent() {
+    SourceSelector selector{SelectorConfig{}};
+    for (int i = 0; i < 40; ++i) {
+        selector.update(i % 2 == 0 ? kLoud : kQuiet, kLoud, kTick);
+    }
+    CHECK(selector.active() == Source::kPrimary);
+    CHECK(selector.switches() == 0);
+}
+
+static void test_without_auto_return_the_backup_stays() {
+    SelectorConfig config;
+    config.auto_return = false;
+    SourceSelector selector{config};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    CHECK(run(selector, kLoud, kLoud, 100) == Source::kBackup);
+}
+
+static void test_failing_backup_returns_to_the_primary_even_without_auto_return() {
+    SelectorConfig config;
+    config.auto_return = false;
+    SourceSelector selector{config};
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    // The backup goes quiet while the primary is back. The minimum dwell time of 500 ms still has to pass.
+    CHECK(run(selector, kLoud, kQuiet, 2) == Source::kBackup);  // 200 ms of the backup being quiet
+    CHECK(run(selector, kLoud, kQuiet, 1) == Source::kBackup);  // silent now, but only 300 ms on the backup
+    CHECK(run(selector, kLoud, kQuiet, 1) == Source::kBackup);  // 400 ms
+    CHECK(run(selector, kLoud, kQuiet, 1) == Source::kPrimary);  // 500 ms
+}
+
+static void test_minimum_dwell_stops_a_quick_bounce() {
+    SelectorConfig config;
+    config.min_dwell_ms = 2000;
+    SourceSelector selector{config};
+    // The first switch is not held back.
+    CHECK(run(selector, kQuiet, kLoud, 3) == Source::kBackup);
+    // The primary is back and the backup dies, but the selector waits for the dwell time (2000 ms).
+    CHECK(run(selector, kLoud, kQuiet, 16) == Source::kBackup);
+    CHECK(run(selector, kLoud, kQuiet, 1) == Source::kBackup);  // 1700 ms
+    CHECK(run(selector, kLoud, kQuiet, 3) == Source::kPrimary);  // 2000 ms at the third step
+}
+
+static void test_both_sources_dead_then_the_backup_comes_back() {
+    SourceSelector selector{SelectorConfig{}};
+    CHECK(run(selector, kQuiet, kQuiet, 10) == Source::kPrimary);
+    CHECK(run(selector, kQuiet, kLoud, 1) == Source::kBackup);
+    CHECK(!selector.both_silent());
+}
+
+int main() {
+    test_healthy_primary_stays();
+    test_failover_after_the_hold_time();
+    test_return_needs_the_whole_recovery_time();
+    test_a_dip_restarts_the_recovery_time();
+    test_both_silent_changes_nothing();
+    test_flapping_primary_never_counts_as_silent();
+    test_without_auto_return_the_backup_stays();
+    test_failing_backup_returns_to_the_primary_even_without_auto_return();
+    test_minimum_dwell_stops_a_quick_bounce();
+    test_both_sources_dead_then_the_backup_comes_back();
+    std::printf("%d failure(s)\n", failures);
+    return failures == 0 ? 0 : 1;
+}

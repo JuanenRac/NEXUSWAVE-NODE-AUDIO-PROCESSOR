@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Source redundancy in the portable core (`core/source_selector.hpp`): a selector between a primary and a backup source built on the silence detector. It fails over when the primary is silent and the backup is not, goes back after a configurable healthy time (or never, with automatic return off), ignores two silent sources and keeps a minimum dwell time so it does not flap. Simulated only: the levels are given by the caller and no real input has been read.
+- Host tests of the selector (`tests/test_selector.cpp`): hold time, recovery time, a dip restarting the recovery, both sources silent, a flapping primary, automatic return off, a failing backup, minimum dwell and a backup coming back.
+
 - The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `true`).
 
 ### Changed
