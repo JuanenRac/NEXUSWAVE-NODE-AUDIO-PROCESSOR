@@ -8,6 +8,10 @@
 
 - The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `true`).
 
+### Fixed
+
+- The silence detector with a hold time of zero no longer reports silence for a loud source, and a level that is not a number now counts as quiet. The selector no longer goes back to a silent primary when the recovery time is zero: it needs a primary that is above the threshold in that step. Host tests of all three cases.
+
 ### Changed
 
 - The banner has the same composition as in the sister ecosystem: the emblem on the left, the name, the group and the technologies.
