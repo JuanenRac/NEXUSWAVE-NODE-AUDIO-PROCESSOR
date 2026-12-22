@@ -12,3 +12,8 @@ add_executable(test_selector test_selector.cpp)
 enable_testing()
 add_test(NAME core COMMAND test_core)
 add_test(NAME selector COMMAND test_selector)
+
+# The common base (copied from NEXUSWAVE-FIRMWARE, see firmware_base.lock) on a simulated node.
+add_executable(test_basics test_basics.cpp)
+target_include_directories(test_basics PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../core/base")
+add_test(NAME basics COMMAND test_basics)
