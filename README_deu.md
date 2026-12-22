@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er nutzt die Algorithmen aus AUDIO-DSP, ohne sie zu duplizieren. Die Plattform ist nicht gewählt.
+Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er soll die Algorithmen aus AUDIO-DSP nutzen, ohne sie zu duplizieren. Die Plattform ist nicht gewählt. Heute gibt es, nur mit Tests am PC erprobt: einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle, gespeist mit Pegeln, die der Aufrufer übergibt. Kein Audioeingang wird gelesen, und AUDIO-DSP wird noch nicht verwendet.
 
 ## Projektstatus
 
@@ -45,8 +45,8 @@ Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er n
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Minimales Grundgerüst; die geplanten Funktionen fehlen. |
-| Tests | 🟠 | Die Tests decken nur das Grundgerüst ab. |
+| Software | 🟠 | Teilweise geschrieben: die ersten Teile sind da; die übrigen geplanten Funktionen fehlen. |
+| Tests | 🟠 | Automatische Tests am PC mit erfundenen Daten; keine echten Geräte. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
 
