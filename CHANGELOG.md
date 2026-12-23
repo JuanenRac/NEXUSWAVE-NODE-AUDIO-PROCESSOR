@@ -4,6 +4,7 @@
 
 ### Added
 
+- The function of the node in the portable core (`core/processor_node.hpp`): the source selector feeds the audio processor of NEXUSWAVE-AUDIO-DSP (AGC, three-band compressor, look-ahead peak limiter, meters), with named profiles that are kept and loaded again, a safe profile by default and after a damaged one, and a small set of commands with the state as JSON (`docs/PROCESSING_CHAINS.md`). The processor is a copy held by `audio_dsp.lock` and `tools/sync_audio_dsp.py`. Host tests with made-up signals only: the chip image does not run it and no audio is read or written.
 - The common base of the nodes, copied from NEXUSWAVE-FIRMWARE: settings that are kept, identity and status, signed updates by direct package or from GitHub (both off by default) and rollback, with tests on a simulated node (`docs/NODE_BASICS.md`). Nothing has been tried on hardware.
 - Build workflow that packs the ESP32-P4 images unsigned, one per chip revision family (not run on a board).
 - Waveshare ESP32-P4-ETH: Ethernet through its IP101 PHY with DHCP or a fixed address, settings changed on the serial port, a self-test that needs the PHY to answer, and the two ways of updating wired in (both off by default). Steps to write the board in `docs/FLASHING.md`. Not tried on the board.
