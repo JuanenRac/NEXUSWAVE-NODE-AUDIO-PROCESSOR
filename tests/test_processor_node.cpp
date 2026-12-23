@@ -160,9 +160,25 @@ void test_profiles() {
     CHECK(node.command(std::string(200, 'a')) == "too long");
 }
 
+void test_a_profile_that_cannot_be_remembered() {
+    MemoryProfiles store;
+    ProcessorNode node(store, kRate);
+    store.fail_writes = true;
+    CHECK(node.command("profile load speech") == "speech: in use, but it could not be remembered");
+    CHECK(node.profile().name == "speech");
+    CHECK(node.command("profile load nothing") == "not loaded: no such profile");
+    CHECK(node.profile().name == "speech");
+    std::string error;
+    CHECK(!node.import("NXPROC 1\nname = night\nend\n", error) && error == "could not be saved");
+    ProcessorNode again(store, kRate);  // nothing was remembered
+    CHECK(again.start());
+    CHECK(again.profile().name == "safe");
+}
+
 }  // namespace
 
 int main() {
+    test_a_profile_that_cannot_be_remembered();
     test_source_change_and_ceiling();
     test_bad_input();
     test_profiles();

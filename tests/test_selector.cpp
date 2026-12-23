@@ -193,7 +193,23 @@ static void test_a_level_that_is_not_a_number_counts_as_quiet() {
     CHECK(selector.switches() == 1);
 }
 
+// The counters of the selector stay full instead of starting again after 49 days.
+static void test_counters_do_not_wrap() {
+    SelectorConfig config;
+    config.hold_ms = 0;
+    SourceSelector selector{config};
+    CHECK(selector.update(kLoud, kLoud, UINT32_MAX - 100U) == Source::kPrimary);
+    CHECK(selector.update(kQuiet, kLoud, 1) == Source::kBackup);  // the dwell time is long past
+    config.return_ms = 1000;
+    SourceSelector back{config};
+    CHECK(back.update(kQuiet, kLoud, 1) == Source::kBackup);
+    CHECK(back.update(kLoud, kLoud, 400) == Source::kBackup);
+    CHECK(back.update(kLoud, kLoud, UINT32_MAX) == Source::kPrimary);
+    CHECK(back.switches() == 2);
+}
+
 int main() {
+    test_counters_do_not_wrap();
     test_healthy_primary_stays();
     test_failover_after_the_hold_time();
     test_return_needs_the_whole_recovery_time();

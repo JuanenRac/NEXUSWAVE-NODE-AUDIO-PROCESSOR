@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Fixed: the source selector counted its waiting times in 32 bits of milliseconds that started again after about 49 days, which could hold back one switch; they now stay at the largest value. `profile load` answered "not loaded" for a profile that was in use but could not be remembered. Host tests of both.
 - README (eight languages): say that the portable core uses the audio processor of NEXUSWAVE-AUDIO-DSP and that the board image processes no audio. The repository structure figure is up to date.
 ### Added
 

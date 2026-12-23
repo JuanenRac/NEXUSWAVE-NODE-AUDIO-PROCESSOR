@@ -37,8 +37,8 @@ public:
     Source update(float primary_level, float backup_level, std::uint32_t elapsed_ms) {
         primary_silent_ = primary_.update(primary_level, elapsed_ms);
         backup_silent_ = backup_.update(backup_level, elapsed_ms);
-        primary_healthy_ms_ = primary_level >= config_.threshold ? primary_healthy_ms_ + elapsed_ms : 0;
-        dwell_ms_ += elapsed_ms;
+        primary_healthy_ms_ = primary_level >= config_.threshold ? add(primary_healthy_ms_, elapsed_ms) : 0;
+        dwell_ms_ = add(dwell_ms_, elapsed_ms);
         if (dwell_ms_ < config_.min_dwell_ms) {
             return active_;
         }
@@ -61,6 +61,11 @@ public:
     std::uint32_t switches() const { return switches_; }
 
 private:
+    // Stays at the largest count: a node runs for more than the 49 days that 32 bits of milliseconds hold.
+    static std::uint32_t add(std::uint32_t total, std::uint32_t elapsed_ms) {
+        return elapsed_ms > UINT32_MAX - total ? UINT32_MAX : total + elapsed_ms;
+    }
+
     void switch_to(Source source) {
         active_ = source;
         dwell_ms_ = 0;
