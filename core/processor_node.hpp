@@ -27,6 +27,9 @@ public:
 // The key that holds the name of the profile in use. It has a dot, so no profile can be called like it.
 constexpr const char* kActiveProfileKey = "active.name";
 
+// The one refusal of load() that leaves the asked profile in use.
+constexpr const char* kNotRemembered = "in use, but it could not be remembered";
+
 class ProcessorNode {
 public:
     ProcessorNode(ProfileStore& store, std::uint32_t sample_rate, const SelectorConfig& selector = SelectorConfig{})
@@ -61,7 +64,7 @@ public:
         }
         profile_ = profile;
         if (!store_.write(kActiveProfileKey, name)) {
-            error = "in use, but it could not be remembered";
+            error = kNotRemembered;
             return false;
         }
         return true;
@@ -153,7 +156,10 @@ public:
             return dsp::profile_to_text(profile_, out) ? out : std::string("no profile");
         }
         if (text.rfind("profile load ", 0) == 0) {
-            return load(text.substr(13), error) ? "in use: " + profile_.name : "not loaded: " + error;
+            if (load(text.substr(13), error)) {
+                return "in use: " + profile_.name;
+            }
+            return error == kNotRemembered ? profile_.name + ": " + error : "not loaded: " + error;
         }
         if (text.rfind("profile save ", 0) == 0) {
             return save(text.substr(13), error) ? "saved: " + profile_.name : "not saved: " + error;
