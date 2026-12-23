@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-Procesado profesional del audio de una emisora con fuentes principal y de reserva. Está pensado para usar los algoritmos de AUDIO-DSP sin duplicarlos. La plataforma no está elegida. Hoy tiene, probado solo con pruebas en el PC: un detector de silencio y un selector entre fuente principal y de reserva, alimentados con niveles que da quien los llama. No se lee ninguna entrada de audio y aún no usa AUDIO-DSP.
+Procesado profesional del audio de una emisora con fuentes principal y de reserva. Usa los algoritmos de AUDIO-DSP sin duplicarlos. No está decidido si su placa hace ella misma el procesado. Hoy su núcleo portable pone un detector de silencio y un selector entre fuente principal y de reserva delante del procesador de audio para radiodifusión de AUDIO-DSP (una copia bloqueada), con perfiles guardados y unos pocos comandos; probado solo con pruebas en el PC y señales inventadas. La imagen para la placa ESP32-P4-ETH tiene la red, los ajustes por el puerto serie y las actualizaciones firmadas, apagadas por defecto; no procesa ni lee audio y no se ha ejecutado en la placa.
 
 ## Estado del proyecto
 

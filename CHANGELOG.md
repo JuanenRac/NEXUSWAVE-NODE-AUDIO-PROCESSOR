@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages): say that the portable core uses the audio processor of NEXUSWAVE-AUDIO-DSP and that the board image processes no audio. The repository structure figure is up to date.
 ### Added
 
 - The function of the node in the portable core (`core/processor_node.hpp`): the source selector feeds the audio processor of NEXUSWAVE-AUDIO-DSP (AGC, three-band compressor, look-ahead peak limiter, meters), with named profiles that are kept and loaded again, a safe profile by default and after a damaged one, and a small set of commands with the state as JSON (`docs/PROCESSING_CHAINS.md`). The processor is a copy held by `audio_dsp.lock` and `tools/sync_audio_dsp.py`. Host tests with made-up signals only: the chip image does not run it and no audio is read or written.

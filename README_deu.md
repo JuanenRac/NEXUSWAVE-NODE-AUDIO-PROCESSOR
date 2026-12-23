@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er soll die Algorithmen aus AUDIO-DSP nutzen, ohne sie zu duplizieren. Die Plattform ist nicht gewählt. Heute gibt es, nur mit Tests am PC erprobt: einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle, gespeist mit Pegeln, die der Aufrufer übergibt. Kein Audioeingang wird gelesen, und AUDIO-DSP wird noch nicht verwendet.
+Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er nutzt die Algorithmen aus AUDIO-DSP, ohne sie zu duplizieren. Ob seine Platine selbst verarbeitet, ist nicht entschieden. Heute setzt sein portabler Kern einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle vor den Rundfunk-Audioprozessor aus AUDIO-DSP (eine gesperrte Kopie), mit gespeicherten Profilen und wenigen Befehlen; nur mit Tests am PC und erfundenen Signalen erprobt. Das Image für die Platine ESP32-P4-ETH enthält Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates (ab Werk aus); es liest und verarbeitet kein Audio und lief nicht auf der Platine.
 
 ## Projektstatus
 
