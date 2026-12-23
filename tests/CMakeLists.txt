@@ -17,3 +17,8 @@ add_test(NAME selector COMMAND test_selector)
 add_executable(test_basics test_basics.cpp)
 target_include_directories(test_basics PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../core/base")
 add_test(NAME basics COMMAND test_basics)
+
+# The node's function: source choice, the processor copied from NEXUSWAVE-AUDIO-DSP (see audio_dsp.lock) and its profiles.
+add_executable(test_processor_node test_processor_node.cpp)
+target_include_directories(test_processor_node PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../core" "${CMAKE_CURRENT_SOURCE_DIR}/../core/dsp")
+add_test(NAME processor_node COMMAND test_processor_node)
