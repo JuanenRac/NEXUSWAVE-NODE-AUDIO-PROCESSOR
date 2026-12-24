@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Test | 8 (`ctest`, `unittest`) |
+| Test | 9 (`ctest`, `unittest`) |
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-Elaborazione professionale dell'audio di un'emittente con sorgenti principale e di riserva. Usa gli algoritmi di AUDIO-DSP senza duplicarli. Non è deciso se la sua scheda esegua essa stessa l'elaborazione. Oggi il suo nucleo portabile mette un rilevatore di silenzio e un selettore tra sorgente principale e di riserva davanti al processore audio per radiodiffusione di AUDIO-DSP (una copia bloccata), con profili salvati e pochi comandi; provato solo con test su PC e segnali inventati. L'immagine per la scheda ESP32-P4-ETH ha la rete, le impostazioni dalla porta seriale e gli aggiornamenti firmati, spenti in origine; non legge né elabora audio e non è stata eseguita sulla scheda.
+Elaborazione professionale dell'audio di un'emittente con sorgenti principale e di riserva. Usa gli algoritmi di AUDIO-DSP senza duplicarli. Non è deciso se la sua scheda esegua essa stessa l'elaborazione. Oggi il suo nucleo portabile mette un rilevatore di silenzio e un selettore tra sorgente principale e di riserva davanti al processore audio per radiodiffusione di AUDIO-DSP (una copia bloccata), con profili salvati e pochi comandi; provato solo con test su PC e segnali inventati. L'immagine per la scheda ESP32-P4-ETH ha la rete, le impostazioni dalla porta seriale e gli aggiornamenti firmati, spenti in origine; non legge né elabora audio e non è stata eseguita sulla scheda. Sul chip può anche fornire letture SIMULATE (sorgente in uso, livello delle due sorgenti, cambi di sorgente), spente a ogni avvio e attivate dalla porta seriale; compaiono nel pannello web e, se è impostato un periodo, sono pubblicate via MQTT, sempre contrassegnate come simulate. L'amministratore connesso può anche accendere e spegnere la simulazione nel pannello web.
 
 ## Stato del progetto
 

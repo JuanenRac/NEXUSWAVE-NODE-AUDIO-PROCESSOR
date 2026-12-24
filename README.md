@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 8 (`ctest`, `unittest`) |
+| Tests | 9 (`ctest`, `unittest`) |
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-Professional processing of the audio of a station with primary and backup sources. It uses the algorithms of AUDIO-DSP without duplicating them. Whether its board does the processing itself is not decided. Today its portable core puts a silence detector and a selector between a primary and a backup source in front of the broadcast audio processor of AUDIO-DSP (a locked copy), with stored profiles and a few commands; tried only with host tests and made-up signals. The image for the ESP32-P4-ETH board has the network, the settings on the serial port and signed updates, off by default; it does not process or read any audio and has not run on the board.
+Professional processing of the audio of a station with primary and backup sources. It uses the algorithms of AUDIO-DSP without duplicating them. Whether its board does the processing itself is not decided. Today its portable core puts a silence detector and a selector between a primary and a backup source in front of the broadcast audio processor of AUDIO-DSP (a locked copy), with stored profiles and a few commands; tried only with host tests and made-up signals. The image for the ESP32-P4-ETH board has the network, the settings on the serial port and signed updates, off by default; it does not process or read any audio and has not run on the board. On the chip it can also give SIMULATED readings (source in use, level of both sources, source changes), off at every start and switched on from the serial port; they are shown in the web panel and, when a period is set, published over MQTT, always marked as simulated. The signed-in administrator can also switch that simulation on and off in the web panel.
 
 ## Project status
 

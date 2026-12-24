@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Pruebas | 8 (`ctest`, `unittest`) |
+| Pruebas | 9 (`ctest`, `unittest`) |
 
 ## Resumen
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-Procesado profesional del audio de una emisora con fuentes principal y de reserva. Usa los algoritmos de AUDIO-DSP sin duplicarlos. No está decidido si su placa hace ella misma el procesado. Hoy su núcleo portable pone un detector de silencio y un selector entre fuente principal y de reserva delante del procesador de audio para radiodifusión de AUDIO-DSP (una copia bloqueada), con perfiles guardados y unos pocos comandos; probado solo con pruebas en el PC y señales inventadas. La imagen para la placa ESP32-P4-ETH tiene la red, los ajustes por el puerto serie y las actualizaciones firmadas, apagadas por defecto; no procesa ni lee audio y no se ha ejecutado en la placa.
+Procesado profesional del audio de una emisora con fuentes principal y de reserva. Usa los algoritmos de AUDIO-DSP sin duplicarlos. No está decidido si su placa hace ella misma el procesado. Hoy su núcleo portable pone un detector de silencio y un selector entre fuente principal y de reserva delante del procesador de audio para radiodifusión de AUDIO-DSP (una copia bloqueada), con perfiles guardados y unos pocos comandos; probado solo con pruebas en el PC y señales inventadas. La imagen para la placa ESP32-P4-ETH tiene la red, los ajustes por el puerto serie y las actualizaciones firmadas, apagadas por defecto; no procesa ni lee audio y no se ha ejecutado en la placa. En el chip puede además dar lecturas SIMULADAS (fuente en uso, nivel de las dos fuentes, cambios de fuente), apagadas en cada arranque y encendidas desde el puerto serie; se ven en el panel web y, si se fija un periodo, se publican por MQTT, siempre marcadas como simuladas. El administrador con sesión puede además encender y apagar esa simulación en el panel web.
 
 ## Estado del proyecto
 

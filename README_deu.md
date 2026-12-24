@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 8 (`ctest`, `unittest`) |
+| Tests | 9 (`ctest`, `unittest`) |
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er nutzt die Algorithmen aus AUDIO-DSP, ohne sie zu duplizieren. Ob seine Platine selbst verarbeitet, ist nicht entschieden. Heute setzt sein portabler Kern einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle vor den Rundfunk-Audioprozessor aus AUDIO-DSP (eine gesperrte Kopie), mit gespeicherten Profilen und wenigen Befehlen; nur mit Tests am PC und erfundenen Signalen erprobt. Das Image für die Platine ESP32-P4-ETH enthält Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates (ab Werk aus); es liest und verarbeitet kein Audio und lief nicht auf der Platine.
+Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er nutzt die Algorithmen aus AUDIO-DSP, ohne sie zu duplizieren. Ob seine Platine selbst verarbeitet, ist nicht entschieden. Heute setzt sein portabler Kern einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle vor den Rundfunk-Audioprozessor aus AUDIO-DSP (eine gesperrte Kopie), mit gespeicherten Profilen und wenigen Befehlen; nur mit Tests am PC und erfundenen Signalen erprobt. Das Image für die Platine ESP32-P4-ETH enthält Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates (ab Werk aus); es liest und verarbeitet kein Audio und lief nicht auf der Platine. Auf dem Chip kann er außerdem SIMULIERTE Messwerte liefern (verwendete Quelle, Pegel beider Quellen, Quellenwechsel), bei jedem Start aus und über den seriellen Anschluss eingeschaltet; sie erscheinen im Webpanel und werden, wenn ein Intervall gesetzt ist, über MQTT veröffentlicht, immer als simuliert gekennzeichnet. Der angemeldete Administrator kann diese Simulation auch im Webpanel ein- und ausschalten.
 
 ## Projektstatus
 

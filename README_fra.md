@@ -35,13 +35,13 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Tests | 8 (`ctest`, `unittest`) |
+| Tests | 9 (`ctest`, `unittest`) |
 
 ## Vue d'ensemble
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-Traitement professionnel de l'audio d'une station avec des sources principale et de secours. Il utilise les algorithmes d'AUDIO-DSP sans les dupliquer. Il n'est pas décidé si sa carte fait elle-même le traitement. Aujourd'hui son cœur portable place un détecteur de silence et un sélecteur entre source principale et de secours devant le processeur audio de radiodiffusion d'AUDIO-DSP (une copie verrouillée), avec des profils enregistrés et quelques commandes ; essayé uniquement avec des tests sur PC et des signaux inventés. L'image pour la carte ESP32-P4-ETH contient le réseau, les réglages par le port série et les mises à jour signées, désactivées par défaut ; elle ne lit ni ne traite aucun audio et n'a pas tourné sur la carte.
+Traitement professionnel de l'audio d'une station avec des sources principale et de secours. Il utilise les algorithmes d'AUDIO-DSP sans les dupliquer. Il n'est pas décidé si sa carte fait elle-même le traitement. Aujourd'hui son cœur portable place un détecteur de silence et un sélecteur entre source principale et de secours devant le processeur audio de radiodiffusion d'AUDIO-DSP (une copie verrouillée), avec des profils enregistrés et quelques commandes ; essayé uniquement avec des tests sur PC et des signaux inventés. L'image pour la carte ESP32-P4-ETH contient le réseau, les réglages par le port série et les mises à jour signées, désactivées par défaut ; elle ne lit ni ne traite aucun audio et n'a pas tourné sur la carte. Sur la puce, il peut aussi donner des mesures SIMULÉES (source utilisée, niveau des deux sources, changements de source), désactivées à chaque démarrage et activées depuis le port série ; elles s'affichent dans le panneau web et, si une période est fixée, sont publiées par MQTT, toujours marquées comme simulées. L'administrateur connecté peut aussi activer et désactiver cette simulation dans le panneau web.
 
 ## État du projet
 
