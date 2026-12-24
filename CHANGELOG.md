@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The locked copy of NEXUSWAVE-AUDIO-DSP is refreshed: a profile can turn `true_peak` on, so that the limiter holds the peaks between samples too (off by default). Host tests only; the chip image still processes no audio.
 - Common base copied from NEXUSWAVE-FIRMWARE: the MQTT link can publish the readings of a node, off by default (`mqtt readings <ms>` on the serial port). This node measures nothing on the chip yet, so it publishes no reading.
 ## [0.0.3] - Secure web panel, broker link and package updates
 
