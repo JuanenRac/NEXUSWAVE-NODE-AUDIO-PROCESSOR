@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- SIMULATED readings on the chip (source in use, level of the two sources, source changes), off at every start and switched on from the serial port with `sim normal`, `backup` or `silence`: made-up levels go into the source selector of the node, and a silent source raises an alarm over MQTT. Shown in the web panel, marked as simulated, and published as `audio.source.status` when a period is set. The chip still takes no audio. Host tests; not run on a board.
+- Common base copied from NEXUSWAVE-FIRMWARE: the web panel has a section with the readings and a new look in white, silver and blue.
 - The locked copy of NEXUSWAVE-AUDIO-DSP is refreshed: a profile can turn `true_peak` on, so that the limiter holds the peaks between samples too (off by default). Host tests only; the chip image still processes no audio.
 - Common base copied from NEXUSWAVE-FIRMWARE: the MQTT link can publish the readings of a node, off by default (`mqtt readings <ms>` on the serial port). This node measures nothing on the chip yet, so it publishes no reading.
 ## [0.0.3] - Secure web panel, broker link and package updates
