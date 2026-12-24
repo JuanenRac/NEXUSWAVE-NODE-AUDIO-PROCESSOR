@@ -16,3 +16,7 @@ A new node uses the profile `safe`: only the limiter is on, at -1 dBFS. When the
 ## Commands and state
 
 `ProcessorNode::command` takes `status`, `profile show`, `profile load <name>`, `profile save <name>` and `help`. `status` answers one JSON object: profile, active source, whether both are silent, changes of source, delay and the meters (input and output levels, AGC gain, reduction of each band and of the limiter, counters of bad input). Nothing is sent over the network yet and the serial console of the chip does not take these commands yet.
+
+## Simulated readings on the chip
+
+The chip takes no audio, so it measures nothing. To try the web panel, the alarms and the MQTT messages, `sim normal` on the serial port switches on made-up levels that go into the source selector: `backup` silences the primary source, `silence` both, `sim off` or a restart ends it. Everything that leaves the node is marked: the panel shows a warning, the telemetry carries `simulated`, the alarm codes begin with `sim_` and their message with `Simulated:`.
