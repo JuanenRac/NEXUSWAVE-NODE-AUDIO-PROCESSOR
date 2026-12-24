@@ -10,6 +10,7 @@
 - Common base of the nodes, copied from NEXUSWAVE-FIRMWARE: a node can add its own commands to the serial console.
 ### Changed
 
+- Project manifest: `evidence` is now `simulator`, from `tests/test_basics.cpp` (the node base on a simulated node, `ctest`). The maturity does not change; nothing has run on hardware.
 - The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
 
 - README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
