@@ -3,4 +3,7 @@
 
 #include "nexuswave_platform.hpp"
 
-extern "C" void app_main(void) { nexuswave::esp::start_node("nexuswave-node-audio-processor"); }
+extern "C" void app_main(void) {
+    static nexuswave::NodeWithout node("audio_processor_not_on_chip");  // said in the health report
+    nexuswave::esp::start_node("nexuswave-node-audio-processor", nexuswave::Settings{}, &node);
+}
