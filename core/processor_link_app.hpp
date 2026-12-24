@@ -37,24 +37,35 @@ public:
         return out;
     }
 
+    std::vector<std::string> sim_modes() override { return {"off", "normal", "backup", "silence"}; }
+
+    std::string sim_mode() override {
+        const std::lock_guard<std::mutex> lock(mutex_);
+        return sim_modes()[static_cast<std::size_t>(scenario_)];
+    }
+
+    bool set_sim(const std::string& mode) override {
+        const std::vector<std::string> modes = sim_modes();
+        for (std::size_t i = 0; i < modes.size(); ++i) {
+            if (mode != modes[i]) continue;
+            const std::lock_guard<std::mutex> lock(mutex_);
+            scenario_ = static_cast<ProcessorScenario>(i);
+            selector_.emplace(SelectorConfig{});
+            last_ms_ = now();
+            return true;
+        }
+        return false;
+    }
+
     // "sim", "sim off|normal|backup|silence" on the serial port.
     bool command(const std::string& line, std::string& answer) {
         if (line != "sim" && line.rfind("sim ", 0) != 0) return false;
         const std::string word = line.size() > 4 ? line.substr(4) : std::string();
-        static const std::pair<const char*, ProcessorScenario> kWords[] = {{"off", ProcessorScenario::kOff},
-                                                                           {"normal", ProcessorScenario::kNormal},
-                                                                           {"backup", ProcessorScenario::kPrimarySilent},
-                                                                           {"silence", ProcessorScenario::kBothSilent}};
-        for (const auto& item : kWords) {
-            if (word != item.first) continue;
-            const std::lock_guard<std::mutex> lock(mutex_);
-            scenario_ = item.second;
-            selector_.emplace(SelectorConfig{});
-            last_ms_ = now();
-            answer = item.second == ProcessorScenario::kOff ? "simulated readings off" : "SIMULATED readings on: nothing is measured";
-            return true;
+        if (set_sim(word)) {
+            answer = word == "off" ? "simulated readings off" : "SIMULATED readings on: nothing is measured";
+        } else {
+            answer = "sim off | normal | backup | silence (made-up levels, not kept after a restart)";
         }
-        answer = "sim off | normal | backup | silence (made-up levels, not kept after a restart)";
         return true;
     }
 
