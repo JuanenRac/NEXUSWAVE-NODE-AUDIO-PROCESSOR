@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Dónde está:** versión 0.0.4. Por ahora hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.
+**Dónde está:** versión 0.0.5. Por ahora hay unas primeras piezas que funcionan, probadas solo con pruebas automáticas en un PC; el resto de las funciones de abajo están previstas. Nada se ha probado en hardware real.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para generar, procesar, distribuir, supervisar y controlar radiodifusión FM analógica. Trabaja con MPX en banda base; no genera ni amplifica RF.
 
-Procesado profesional del audio de una emisora con fuentes principal y de reserva. Usa los algoritmos de AUDIO-DSP sin duplicarlos. No está decidido si su placa hace ella misma el procesado. Hoy su núcleo portable pone un detector de silencio y un selector entre fuente principal y de reserva delante del procesador de audio para radiodifusión de AUDIO-DSP (una copia bloqueada), con perfiles guardados y unos pocos comandos; probado solo con pruebas en el PC y señales inventadas. La imagen para la placa ESP32-P4-ETH tiene la red, los ajustes por el puerto serie y las actualizaciones firmadas, apagadas por defecto; no procesa ni lee audio y no se ha ejecutado en la placa. En el chip puede además dar lecturas SIMULADAS (fuente en uso, nivel de las dos fuentes, cambios de fuente), apagadas en cada arranque y encendidas desde el puerto serie; se ven en el panel web y, si se fija un periodo, se publican por MQTT, siempre marcadas como simuladas. El administrador con sesión puede además encender y apagar esa simulación en el panel web.
+Procesado profesional del audio de una emisora con fuentes principal y de reserva. Usa los algoritmos de AUDIO-DSP sin duplicarlos. No está decidido si su placa hace ella misma el procesado. Hoy su núcleo portable pone un detector de silencio y un selector entre fuente principal y de reserva delante del procesador de audio para radiodifusión de AUDIO-DSP (una copia bloqueada), con perfiles guardados y unos pocos comandos; probado solo con pruebas en el PC y señales inventadas. La imagen para la placa ESP32-P4-ETH tiene la red, los ajustes por el puerto serie y las actualizaciones firmadas, apagadas por defecto; no procesa ni lee audio y no se ha ejecutado en la placa. En el chip puede además dar lecturas SIMULADAS (fuente en uso, nivel de las dos fuentes, cambios de fuente), apagadas en cada arranque y encendidas desde el puerto serie; se ven en el panel web y, si se fija un periodo, se publican por MQTT, siempre marcadas como simuladas. El administrador con sesión puede además encender y apagar esa simulación en el panel web. El panel web del nodo agrupa los ajustes por áreas (nodo y red, panel y actualizaciones y, donde el nodo los tiene, audio en la red y potencia del transmisor), con nombres en ocho idiomas y una lista para todo lo que se activa o desactiva; probado en un PC, no en una placa.
 
 ## Estado del proyecto
 

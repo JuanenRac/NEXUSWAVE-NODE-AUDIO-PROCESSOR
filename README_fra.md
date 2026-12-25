@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Où en est le projet :** version 0.0.4. Pour l'instant, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
+**Où en est le projet :** version 0.0.5. Pour l'instant, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-Traitement professionnel de l'audio d'une station avec des sources principale et de secours. Il utilise les algorithmes d'AUDIO-DSP sans les dupliquer. Il n'est pas décidé si sa carte fait elle-même le traitement. Aujourd'hui son cœur portable place un détecteur de silence et un sélecteur entre source principale et de secours devant le processeur audio de radiodiffusion d'AUDIO-DSP (une copie verrouillée), avec des profils enregistrés et quelques commandes ; essayé uniquement avec des tests sur PC et des signaux inventés. L'image pour la carte ESP32-P4-ETH contient le réseau, les réglages par le port série et les mises à jour signées, désactivées par défaut ; elle ne lit ni ne traite aucun audio et n'a pas tourné sur la carte. Sur la puce, il peut aussi donner des mesures SIMULÉES (source utilisée, niveau des deux sources, changements de source), désactivées à chaque démarrage et activées depuis le port série ; elles s'affichent dans le panneau web et, si une période est fixée, sont publiées par MQTT, toujours marquées comme simulées. L'administrateur connecté peut aussi activer et désactiver cette simulation dans le panneau web.
+Traitement professionnel de l'audio d'une station avec des sources principale et de secours. Il utilise les algorithmes d'AUDIO-DSP sans les dupliquer. Il n'est pas décidé si sa carte fait elle-même le traitement. Aujourd'hui son cœur portable place un détecteur de silence et un sélecteur entre source principale et de secours devant le processeur audio de radiodiffusion d'AUDIO-DSP (une copie verrouillée), avec des profils enregistrés et quelques commandes ; essayé uniquement avec des tests sur PC et des signaux inventés. L'image pour la carte ESP32-P4-ETH contient le réseau, les réglages par le port série et les mises à jour signées, désactivées par défaut ; elle ne lit ni ne traite aucun audio et n'a pas tourné sur la carte. Sur la puce, il peut aussi donner des mesures SIMULÉES (source utilisée, niveau des deux sources, changements de source), désactivées à chaque démarrage et activées depuis le port série ; elles s'affichent dans le panneau web et, si une période est fixée, sont publiées par MQTT, toujours marquées comme simulées. L'administrateur connecté peut aussi activer et désactiver cette simulation dans le panneau web. Le panneau web du nœud regroupe les réglages par domaine (nœud et réseau, panneau et mises à jour et, lorsque le nœud les a, audio sur le réseau et puissance de l'émetteur), avec des noms en huit langues et une liste pour tout ce qui s'active ou se désactive ; essayé sur un PC, pas sur une carte.
 
 ## État du projet
 

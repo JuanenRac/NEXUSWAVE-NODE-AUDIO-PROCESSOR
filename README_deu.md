@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Stand:** Version 0.0.4. Bisher gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.5. Bisher gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er nutzt die Algorithmen aus AUDIO-DSP, ohne sie zu duplizieren. Ob seine Platine selbst verarbeitet, ist nicht entschieden. Heute setzt sein portabler Kern einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle vor den Rundfunk-Audioprozessor aus AUDIO-DSP (eine gesperrte Kopie), mit gespeicherten Profilen und wenigen Befehlen; nur mit Tests am PC und erfundenen Signalen erprobt. Das Image für die Platine ESP32-P4-ETH enthält Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates (ab Werk aus); es liest und verarbeitet kein Audio und lief nicht auf der Platine. Auf dem Chip kann er außerdem SIMULIERTE Messwerte liefern (verwendete Quelle, Pegel beider Quellen, Quellenwechsel), bei jedem Start aus und über den seriellen Anschluss eingeschaltet; sie erscheinen im Webpanel und werden, wenn ein Intervall gesetzt ist, über MQTT veröffentlicht, immer als simuliert gekennzeichnet. Der angemeldete Administrator kann diese Simulation auch im Webpanel ein- und ausschalten.
+Professionelle Verarbeitung des Senderaudios mit Haupt- und Reservequellen. Er nutzt die Algorithmen aus AUDIO-DSP, ohne sie zu duplizieren. Ob seine Platine selbst verarbeitet, ist nicht entschieden. Heute setzt sein portabler Kern einen Stilledetektor und eine Umschaltung zwischen Haupt- und Reservequelle vor den Rundfunk-Audioprozessor aus AUDIO-DSP (eine gesperrte Kopie), mit gespeicherten Profilen und wenigen Befehlen; nur mit Tests am PC und erfundenen Signalen erprobt. Das Image für die Platine ESP32-P4-ETH enthält Netzwerk, Einstellungen über die serielle Schnittstelle und signierte Updates (ab Werk aus); es liest und verarbeitet kein Audio und lief nicht auf der Platine. Auf dem Chip kann er außerdem SIMULIERTE Messwerte liefern (verwendete Quelle, Pegel beider Quellen, Quellenwechsel), bei jedem Start aus und über den seriellen Anschluss eingeschaltet; sie erscheinen im Webpanel und werden, wenn ein Intervall gesetzt ist, über MQTT veröffentlicht, immer als simuliert gekennzeichnet. Der angemeldete Administrator kann diese Simulation auch im Webpanel ein- und ausschalten. Das Web-Panel des Knotens gruppiert die Einstellungen nach Bereichen (Knoten und Netzwerk, Panel und Updates sowie, wo der Knoten sie hat, Audio im Netzwerk und Senderleistung), mit Namen in acht Sprachen und einer Auswahlliste für alles, was ein- oder ausgeschaltet wird; am PC erprobt, nicht auf einer Platine.
 
 ## Projektstatus
 
