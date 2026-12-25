@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Common base copied from NEXUSWAVE-FIRMWARE: the settings of the web panel are grouped by area (the audio on the network among them) with names in eight languages, and everything that is on or off is chosen from a list. Tried on a PC, not on a board.
+
 ## [0.0.4] - Secure web panel, broker link and package updates
 
 - At start, a stored profile that is put in use is no longer reported as unusable only because its name could not be written again.
