@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.4] - Secure web panel, broker link and package updates
+
 - At start, a stored profile that is put in use is no longer reported as unusable only because its name could not be written again.
 - More tests: start with a store that cannot be written, and source choice with blocks shorter than a millisecond.
 - The simulation can be switched on and off from the web panel by the signed-in administrator, not only from the serial port; off at every start and marked as simulated. `set panel_sim 0` closes it. Tried on a PC, not on a board.
@@ -11,6 +13,7 @@
 - Common base copied from NEXUSWAVE-FIRMWARE: the web panel has a section with the readings and a new look in white, silver and blue.
 - The locked copy of NEXUSWAVE-AUDIO-DSP is refreshed: a profile can turn `true_peak` on, so that the limiter holds the peaks between samples too (off by default). Host tests only; the chip image still processes no audio.
 - Common base copied from NEXUSWAVE-FIRMWARE: the MQTT link can publish the readings of a node, off by default (`mqtt readings <ms>` on the serial port). This node measures nothing on the chip yet, so it publishes no reading.
+
 ## [0.0.3] - Secure web panel, broker link and package updates
 
 - Common base copied from NEXUSWAVE-FIRMWARE: a package sent to the node arrives through the web panel (HTTPS, signed in) and the plain HTTP port 80 is gone; the address of the broker (`mqtt_uri`) is changed on the serial port only.
