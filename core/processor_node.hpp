@@ -49,7 +49,8 @@ public:
             return true;
         }
         std::string error;
-        return load(name, error);
+        // A profile that is in use counts as used, even when its name could not be written again.
+        return load(name, error) || error == kNotRemembered;
     }
 
     // Puts a profile in use and remembers it. A refused one changes nothing.

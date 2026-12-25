@@ -175,10 +175,42 @@ void test_a_profile_that_cannot_be_remembered() {
     CHECK(again.profile().name == "safe");
 }
 
+void test_start_with_a_store_that_cannot_be_written() {
+    MemoryProfiles store;
+    store.items["active.name"] = "speech";
+    store.fail_writes = true;
+    ProcessorNode node(store, kRate);
+    CHECK(node.start());  // the stored profile was used
+    CHECK(node.profile().name == "speech");
+}
+
+void test_blocks_shorter_than_a_millisecond() {
+    MemoryProfiles store;
+    ProcessorNode node(store, kRate);
+    const StereoFrame silent{};
+    const StereoFrame backup{0.25F, 0.25F};
+    StereoFrame out{};
+    // One frame at a time: the parts of a millisecond add up, so 300 ms of silence are 14400 blocks.
+    for (int i = 0; i < 14399; ++i) {
+        node.process(&silent, &backup, &out, 1);
+    }
+    CHECK(node.selector().active() == Source::kPrimary);
+    node.process(&silent, &backup, &out, 1);
+    CHECK(node.selector().active() == Source::kBackup);
+    CHECK(node.selector().switches() == 1);
+    for (int i = 0; i < 48 * 600; ++i) {
+        node.process(&silent, &silent, &out, 1);
+    }
+    CHECK(node.selector().both_silent() && node.selector().active() == Source::kBackup);
+    CHECK(node.command("status").find("\"both_silent\":true,\"switches\":1") != std::string::npos);
+}
+
 }  // namespace
 
 int main() {
     test_a_profile_that_cannot_be_remembered();
+    test_start_with_a_store_that_cannot_be_written();
+    test_blocks_shorter_than_a_millisecond();
     test_source_change_and_ceiling();
     test_bad_input();
     test_profiles();
