@@ -25,13 +25,13 @@ GPL-3.0-or-later - see LICENSE
 
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-0284c7.svg" alt="License">
-  <img src="https://img.shields.io/badge/Version-0.0.4-1d4ed8.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.0.5-1d4ed8.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-94a3b8.svg" alt="Maturity">
 </p>
 
 ---
 
-**Where it stands:** version 0.0.4. So far there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.5. So far there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 | | |
 |---|---|
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-Professional processing of the audio of a station with primary and backup sources. It uses the algorithms of AUDIO-DSP without duplicating them. Whether its board does the processing itself is not decided. Today its portable core puts a silence detector and a selector between a primary and a backup source in front of the broadcast audio processor of AUDIO-DSP (a locked copy), with stored profiles and a few commands; tried only with host tests and made-up signals. The image for the ESP32-P4-ETH board has the network, the settings on the serial port and signed updates, off by default; it does not process or read any audio and has not run on the board. On the chip it can also give SIMULATED readings (source in use, level of both sources, source changes), off at every start and switched on from the serial port; they are shown in the web panel and, when a period is set, published over MQTT, always marked as simulated. The signed-in administrator can also switch that simulation on and off in the web panel.
+Professional processing of the audio of a station with primary and backup sources. It uses the algorithms of AUDIO-DSP without duplicating them. Whether its board does the processing itself is not decided. Today its portable core puts a silence detector and a selector between a primary and a backup source in front of the broadcast audio processor of AUDIO-DSP (a locked copy), with stored profiles and a few commands; tried only with host tests and made-up signals. The image for the ESP32-P4-ETH board has the network, the settings on the serial port and signed updates, off by default; it does not process or read any audio and has not run on the board. On the chip it can also give SIMULATED readings (source in use, level of both sources, source changes), off at every start and switched on from the serial port; they are shown in the web panel and, when a period is set, published over MQTT, always marked as simulated. The signed-in administrator can also switch that simulation on and off in the web panel. The node's web panel groups the settings by area (node and network, panel and updates and, where the node has them, network audio and transmitter power), with names in eight languages and a list for everything that is on or off; tried on a PC, not on a board.
 
 ## Project status
 
