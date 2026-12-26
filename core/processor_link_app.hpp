@@ -22,7 +22,11 @@
 
 namespace nexuswave {
 
-enum class ProcessorScenario { kOff, kNormal, kPrimarySilent, kBothSilent };
+enum class ProcessorScenario { kOff, kNormal, kPrimarySilent, kBothSilent, kDropout };
+
+// The scenario "dropout": the primary source is there for the first part of each period and silent for the rest.
+constexpr std::uint64_t kDropoutPeriodMs = 15000;
+constexpr std::uint64_t kDropoutSilentFromMs = 10000;
 
 class ProcessorLinkApp : public NodeWithout {
 public:
@@ -37,7 +41,7 @@ public:
         return out;
     }
 
-    std::vector<std::string> sim_modes() override { return {"off", "normal", "backup", "silence"}; }
+    std::vector<std::string> sim_modes() override { return {"off", "normal", "backup", "silence", "dropout"}; }
 
     std::string sim_mode() override {
         const std::lock_guard<std::mutex> lock(mutex_);
@@ -52,19 +56,34 @@ public:
             scenario_ = static_cast<ProcessorScenario>(i);
             selector_.emplace(SelectorConfig{});
             last_ms_ = now();
+            started_ms_ = last_ms_;
+            switched_ms_ = last_ms_;
+            switches_seen_ = 0;
             return true;
         }
         return false;
     }
 
-    // "sim", "sim off|normal|backup|silence" on the serial port.
+    // "sim", "sim off|normal|backup|silence|dropout" and "source" (the readings, one per line) on the serial port.
     bool command(const std::string& line, std::string& answer) {
+        if (line == "source") {
+            const std::optional<Values> values = step();
+            if (!values) {
+                answer = "no readings: the chip takes no audio yet; sim normal shows made-up ones";
+                return true;
+            }
+            answer = std::string("SIMULATED\nactive_source=") + (values->backup_active ? "backup" : "primary") +
+                     "\nlevel_primary_dbfs=" + text(values->primary_dbfs) + "\nlevel_backup_dbfs=" + text(values->backup_dbfs) +
+                     "\nswitches=" + std::to_string(values->switches) +
+                     "\nactive_for_s=" + std::to_string(values->active_for_s) + "\n";
+            return true;
+        }
         if (line != "sim" && line.rfind("sim ", 0) != 0) return false;
         const std::string word = line.size() > 4 ? line.substr(4) : std::string();
         if (set_sim(word)) {
             answer = word == "off" ? "simulated readings off" : "SIMULATED readings on: nothing is measured";
         } else {
-            answer = "sim off | normal | backup | silence (made-up levels, not kept after a restart)";
+            answer = "sim off | normal | backup | silence | dropout (made-up levels, not kept after a restart)";
         }
         return true;
     }
@@ -88,7 +107,8 @@ public:
                            {{"level_primary_dbfs", values->primary_dbfs},
                             {"level_backup_dbfs", values->backup_dbfs},
                             {"active_backup", values->backup_active ? 1.0 : 0.0},
-                            {"switches", static_cast<double>(values->switches)}},
+                            {"switches", static_cast<double>(values->switches)},
+                            {"active_for_s", static_cast<double>(values->active_for_s)}},
                            true};
         return true;
     }
@@ -109,6 +129,7 @@ private:
         bool backup_silent;
         bool backup_active;
         std::uint32_t switches;
+        std::uint64_t active_for_s;  // whole seconds since the source in use was chosen
     };
 
     std::uint64_t now() const {
@@ -121,17 +142,24 @@ private:
     std::optional<Values> step() {
         const std::lock_guard<std::mutex> lock(mutex_);
         if (scenario_ == ProcessorScenario::kOff) return std::nullopt;
-        const double primary = scenario_ == ProcessorScenario::kNormal ? -12.0 : -90.0;
-        const double backup = scenario_ == ProcessorScenario::kBothSilent ? -90.0 : -14.0;
         const std::uint64_t at = now();
+        const bool present = scenario_ == ProcessorScenario::kNormal ||
+                             (scenario_ == ProcessorScenario::kDropout && (at - started_ms_) % kDropoutPeriodMs < kDropoutSilentFromMs);
+        const double primary = present ? -12.0 : -90.0;
+        const double backup = scenario_ == ProcessorScenario::kBothSilent ? -90.0 : -14.0;
         selector_->update(linear(primary), linear(backup), static_cast<std::uint32_t>(at - last_ms_));
         last_ms_ = at;
+        if (selector_->switches() != switches_seen_) {
+            switches_seen_ = selector_->switches();
+            switched_ms_ = at;
+        }
         return Values{primary,
                       backup,
                       selector_->primary_silent(),
                       selector_->backup_silent(),
                       selector_->active() == Source::kBackup,
-                      selector_->switches()};
+                      selector_->switches(),
+                      (at - switched_ms_) / 1000U};
     }
 
     static float linear(double dbfs) { return static_cast<float>(std::pow(10.0, dbfs / 20.0)); }
@@ -147,6 +175,9 @@ private:
     ProcessorScenario scenario_ = ProcessorScenario::kOff;
     std::optional<SourceSelector> selector_;
     std::uint64_t last_ms_ = 0;
+    std::uint64_t started_ms_ = 0;
+    std::uint64_t switched_ms_ = 0;
+    std::uint32_t switches_seen_ = 0;
 };
 
 }  // namespace nexuswave
