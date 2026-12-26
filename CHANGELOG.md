@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.6] - Source selector telemetry, serial command and dropout simulation
+
 - Simulation `sim dropout`: the primary source comes and goes every 15 seconds, so the change to the backup and the return can be watched without touching anything.
 - The simulated telemetry says for how many whole seconds the source in use has been the one (`active_for_s`).
 - `source` on the serial port lists the simulated readings of the source selector, or says why there are none.
